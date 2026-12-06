@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% from 'macros.html' import fields %}
+{% block content %}<div class="login-layout"><section class="login-story"><span class="brand-mark">册</span><p class="eyebrow">书序图书馆</p><h1>在书页之间，<br>遇见新的世界。</h1><p>检索馆藏，管理借阅。<br>让每一次阅读从这里开始。</p><div class="book-art" aria-hidden="true"><span>文 学</span><span>计 算 机</span><span>历 史</span><span>科 学</span></div></section>
+<section class="login-panel"><div><p class="eyebrow">欢迎回来</p><h2>登录图书馆</h2><p class="muted">使用管理员分配的账号登录。</p><form method="post">{{ fields(form) }}<button class="button full">登录</button></form><p class="form-help">忘记账号或密码？请联系图书管理员。</p></div></section></div>{% endblock %}

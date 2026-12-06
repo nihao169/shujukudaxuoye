@@ -1,0 +1,22 @@
+{% from 'macros.html' import token %}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title|default('登录') }} · 书序图书馆</title><link rel="stylesheet" href="{{ url_for('static',filename='css/app.css') }}"></head>
+<body class="{{ 'signed-in' if current_user.is_authenticated else 'signed-out' }}">
+{% if current_user.is_authenticated %}
+<aside class="sidebar"><a class="brand" href="{{ url_for('books.index') }}"><span class="brand-mark">册</span><span>书序<span class="brand-sub">图书借阅管理</span></span></a>
+<span class="nav-label">图书馆</span><nav aria-label="主要导航">
+{% for endpoint,label in [('books.index','馆藏检索'),('circulation.records','借阅记录'),('circulation.overdue','当前逾期'),('circulation.fines','罚金记录')] %}
+<a class="{{ 'active' if request.endpoint == endpoint else '' }}" href="{{ url_for(endpoint) }}">{{ label }}</a>{% endfor %}
+{% if current_user.is_admin %}<span class="nav-label">管理工作台</span>
+{% for endpoint,label in [('admin.desk','借还办理'),('admin.books','馆藏管理'),('admin.category_list','分类管理'),('admin.users','读者管理')] %}
+<a class="{{ 'active' if request.endpoint == endpoint else '' }}" href="{{ url_for(endpoint) }}">{{ label }}</a>{% endfor %}{% endif %}
+</nav><div class="sidebar-foot">每一次借阅<br>让知识流动起来。</div></aside>
+{% endif %}
+<div class="workspace">
+{% if current_user.is_authenticated %}<header class="topbar"><span>图书借阅管理系统</span><div class="account"><span>{{ current_user.name }} <small>{{ '管理员' if current_user.is_admin else '读者' }}{% if current_user.status %} · 挂起{% endif %}</small></span>
+<form method="post" action="{{ url_for('auth.logout') }}">{{ token() }}<button class="text-button">退出登录</button></form></div></header>{% endif %}
+<main id="main">
+{% for category,message in get_flashed_messages(with_categories=true) %}<div class="notice {{ category }}" role="status">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main><footer>书序图书馆 · 图书借阅管理系统</footer></div>
+<script src="{{ url_for('static',filename='js/app.js') }}" defer></script></body></html>

@@ -1,0 +1,15 @@
+{% macro fields(form) %}
+{{ form.hidden_tag() }}
+{% for field in form if field.type not in ['CSRFTokenField', 'HiddenField'] %}
+<div class="field">{{ field.label }}{{ field() }}
+{% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</div>
+{% endfor %}
+{% endmacro %}
+{% macro token() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro pager(data) %}
+<div class="pagination"><span>共 {{ data.total }} 条 · 第 {{ data.page }} / {{ data.pages }} 页</span><div>
+{% if data.page > 1 %}<a class="button secondary" href="{{ page_url(data.page-1) }}">上一页</a>{% endif %}
+{% if data.page < data.pages %}<a class="button secondary" href="{{ page_url(data.page+1) }}">下一页</a>{% endif %}
+</div></div>
+{% endmacro %}
+{% macro state(value) %}<span class="badge state-{{ value }}">{{ ['在架','借出','遗失'][value] }}</span>{% endmacro %}
